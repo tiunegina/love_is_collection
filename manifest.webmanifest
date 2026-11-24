@@ -1,0 +1,17 @@
+{
+  "name": "Love is Collection",
+  "short_name": "Love is",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff9f7",
+  "theme_color": "#f7e9e8",
+  "description": "Личный каталог коллекции вкладышей Love is",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

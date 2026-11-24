@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7e9e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Love is">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Love is Collection</title>
+<style>
+:root{--bg:#fff9f7;--paper:#fff;--ink:#392d30;--muted:#927e82;--pink:#e77d89;--pink2:#f8e3e4;--line:#f0dfe0;--green:#43866a;--shadow:0 8px 30px #6d38400d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 18px;background:linear-gradient(135deg,#f8e7e6,#fff5f1);border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:auto} .brand{display:flex;align-items:center;gap:11px}.heart{font-size:31px;color:var(--pink)}h1{font-family:Georgia,serif;font-weight:500;font-size:27px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:2px}
+main{padding:17px 14px calc(35px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow);margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+select,input,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px;width:100%;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--pink)}
+.stats{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:14px 0 8px}.big{font-size:25px;font-weight:700}.muted{color:var(--muted);font-size:12px}
+.track{height:9px;border-radius:20px;background:#f5e9e9;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#e78a94,#d76e83);border-radius:20px;width:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+button{font:inherit;cursor:pointer;border:0}
+.pill{border-radius:11px;padding:10px 12px;background:#f8eeee;color:var(--ink);font-size:13px}
+.pill.active{background:var(--pink);color:white}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.number{aspect-ratio:1;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;position:relative;box-shadow:0 2px 5px #00000005}
+.number.owned{background:#e5f1e9;border-color:#b8d8c5;color:#286747}
+.number.hasnote:after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.number small{display:block;font-size:9px;font-weight:400;opacity:.7}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 12px}
+h2{font-size:16px;margin:0;font-weight:650}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.action{padding:10px 12px;border-radius:11px;background:#f8eeee;color:#68484e;font-size:13px}
+.action.primary{background:var(--pink);color:white}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+dialog{border:0;border-radius:20px;padding:0;width:min(92vw,430px);box-shadow:0 20px 80px #24101440;color:var(--ink)}
+dialog::backdrop{background:#24101466;backdrop-filter:blur(3px)}
+.modal{padding:20px}.modal h2{font-size:20px;margin-bottom:4px}.modal p{color:var(--muted);font-size:13px;margin:0 0 16px}
+.modal label{margin-top:12px}.modal textarea{min-height:90px;resize:vertical}
+.modal-actions{display:flex;gap:8px;margin-top:17px}.modal-actions button{flex:1}
+.secondary{background:#f4eeee;color:var(--ink);padding:11px;border-radius:11px}.save{background:var(--pink);color:white;padding:11px;border-radius:11px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}
+@media(min-width:520px){.grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="heart">♥</div><div><h1>Love is Collection</h1><div class="sub">Твой личный альбом вкладышей</div></div></div>
+</div></header>
+<main>
+  <section class="panel">
+    <label for="series">Коллекция</label>
+    <select id="series"></select>
+    <div class="stats"><div><div class="muted">Собрано в серии</div><div class="big" id="count">0 / 99</div></div><div class="big" id="percent">0%</div></div>
+    <div class="track"><div class="fill" id="progress"></div></div>
+    <div class="controls">
+      <button class="pill active" data-filter="all">Все номера</button>
+      <button class="pill" data-filter="owned">У меня есть</button>
+      <button class="pill" data-filter="missing">Не хватает</button>
+      <button class="pill" data-filter="notes">С заметками</button>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="section-title"><h2>Номера вкладышей</h2><span class="muted" id="shown"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="note">Нажми на номер, чтобы отметить его. Нажми ещё раз или выбери «Подробнее», чтобы открыть карточку и добавить заметку.</div>
+  </section>
+  <section class="panel">
+    <h2>Резервная копия</h2>
+    <div class="note">Экспортируй коллекцию в файл, чтобы перенести её на другой телефон или восстановить данные.</div>
+    <div class="actions">
+      <button class="action primary" id="export">Скачать копию</button>
+      <button class="action" id="importBtn">Восстановить копию</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+    <div class="note" id="backupStatus" aria-live="polite"></div>
+  </section>
+  <footer>Love is Collection · данные хранятся на этом устройстве</footer>
+</main>
+<dialog id="itemDialog">
+ <form method="dialog" class="modal" id="itemForm">
+  <h2 id="modalTitle">Вкладыш №1</h2><p id="modalSubtitle">1 серия</p>
+  <label for="status">Статус</label>
+  <select id="status"><option value="missing">Пока нет</option><option value="owned">Есть в коллекции</option></select>
+  <label for="condition">Состояние</label>
+  <select id="condition"><option value="">Не указано</option><option>Идеальное</option><option>Отличное</option><option>Хорошее</option><option>Удовлетворительное</option><option>Повреждён</option></select>
+  <label for="notes">Заметка</label>
+  <textarea id="notes" placeholder="Например: куплен на барахолке, есть небольшой залом..."></textarea>
+  <div class="modal-actions"><button type="button" class="secondary" id="closeModal">Закрыть</button><button type="submit" class="save">Сохранить</button></div>
+ </form>
+</dialog>
+<script>
+const seriesData=[
+ {id:1,count:99,year:"1992"},{id:2,count:99,year:"1993"},{id:3,count:87,year:"1993–1994"},
+ {id:4,count:101,year:"1995"},{id:5,count:110,year:"1996"},{id:6,count:110,year:"1996"},
+ {id:7,count:110,year:"1997"},{id:8,count:102,year:"1998"}
+];
+const KEY="loveIsCollection_v1";
+let data=load(),current=1,filter="all",selected=null;
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{items:{}}}catch{return{items:{}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function key(s,n){return `${s}-${n}`}
+function item(s,n){return data.items[key(s,n)]||{status:"missing",condition:"",notes:""}}
+function init(){
+ $("series").innerHTML=seriesData.map(s=>`<option value="${s.id}">${s.id} серия · ${s.count} вкладышей · ${s.year}</option>`).join("");
+ $("series").addEventListener("change",e=>{current=+e.target.value;render()});
+ document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderGrid()}));
+ $("closeModal").onclick=()=>$("itemDialog").close();
+ $("itemForm").addEventListener("submit",e=>{e.preventDefault();saveItem();$("itemDialog").close()});
+ $("export").onclick=exportData;
+ $("importBtn").onclick=()=>$("importFile").click();
+ $("importFile").onchange=importData;
+ render();
+}
+function render(){const s=seriesData.find(x=>x.id===current);const owned=Array.from({length:s.count},(_,i)=>item(current,i+1)).filter(x=>x.status==="owned").length;
+ $("count").textContent=`${owned} / ${s.count}`;$("percent").textContent=`${Math.round(owned/s.count*100)}%`;$("progress").style.width=`${owned/s.count*100}%`;renderGrid()}
+function renderGrid(){
+ const s=seriesData.find(x=>x.id===current),grid=$("grid");grid.innerHTML="";
+ let nums=Array.from({length:s.count},(_,i)=>i+1).filter(n=>{const x=item(current,n);return filter==="all"||(filter==="owned"&&x.status==="owned")||(filter==="missing"&&x.status!=="owned")||(filter==="notes"&&x.notes.trim())});
+ $("shown").textContent=`${nums.length} из ${s.count}`;
+ nums.forEach(n=>{const x=item(current,n),b=document.createElement("button");b.className="number"+(x.status==="owned"?" owned":"")+(x.notes.trim()?" hasnote":"");b.innerHTML=`${n}${x.notes.trim()?"<small>заметка</small>":""}`;b.title=x.status==="owned"?"Есть в коллекции":"Нет в коллекции";b.onclick=()=>{if(x.status==="owned"){openItem(n)}else{data.items[key(current,n)]={...x,status:"owned"};persist();render()}};b.oncontextmenu=e=>{e.preventDefault();openItem(n)};b.onauxclick=e=>{if(e.button===1)openItem(n)};grid.appendChild(b)});
+}
+function openItem(n){selected=n;const x=item(current,n);$("modalTitle").textContent=`Вкладыш №${n}`;$("modalSubtitle").textContent=`${current} серия · ${seriesData[current-1].year}`;$("status").value=x.status;$("condition").value=x.condition;$("notes").value=x.notes;$("itemDialog").showModal()}
+function saveItem(){const x=item(current,selected);data.items[key(current,selected)]={status:$("status").value,condition:$("condition").value,notes:$("notes").value};persist();render()}
+function exportData(){const blob=new Blob([JSON.stringify({app:"Love is Collection",version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="love-is-collection-backup.json";a.click();URL.revokeObjectURL(a.href);$("backupStatus").textContent="Копия подготовлена."}
+function importData(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);const incoming=parsed.data||parsed;if(!incoming.items||typeof incoming.items!=="object")throw Error();if(confirm("Заменить текущую коллекцию данными из файла?")){data=incoming;persist();render();$("backupStatus").textContent="Коллекция восстановлена."}}catch{$("backupStatus").textContent="Не удалось прочитать файл резервной копии."}};r.readAsText(file);e.target.value=""}
+init();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
